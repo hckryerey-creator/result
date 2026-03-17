@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+enum PaymentMethod {
+  RU_CARD
+  LAVA_CARD
+  CRYPTO
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  status         OrderStatus   @default(PENDING)
+  playerNickname String
+  email          String?
+  productSlug    String
+  productName    String
+  category       String
+  paymentMethod  PaymentMethod
+  promoCode      String?
+  originalAmount Int
+  discountAmount Int          @default(0)
+  totalAmount    Int
+  paymentId      String?      @unique
+  externalMeta   String?
+
+  @@index([createdAt])
+  @@index([status])
+}
+
+model PromoCode {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  description  String?
+  discountType DiscountType
+  amount       Int
+  isActive     Boolean      @default(true)
+  expiresAt    DateTime?
+  maxUses      Int?
+  usedCount    Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model PurchaseHistory {
+  id             String   @id @default(cuid())
+  createdAt      DateTime @default(now())
+  playerNickname String
+  productSlug    String
+  productName    String
+  category       String
+  amount         Int
+  sourceOrderId  String?
+
+  @@index([createdAt])
+}

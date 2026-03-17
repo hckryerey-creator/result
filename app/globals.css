@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-night text-dune-50 font-body;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(249, 115, 22, 0.18), transparent 20%),
+    radial-gradient(circle at 85% 10%, rgba(251, 191, 36, 0.14), transparent 18%),
+    linear-gradient(180deg, #1a120d 0%, #120c08 50%, #0d0805 100%);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+}
+
+::selection {
+  background: rgba(253, 186, 116, 0.35);
+  color: #fff8ed;
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply relative overflow-hidden rounded-[28px] border border-dune-400/20 bg-dune-900/35 bg-paper-grain shadow-panel backdrop-blur-xl;
+  }
+
+  .bone-frame {
+    @apply relative border border-bone/20;
+  }
+
+  .bone-frame::before,
+  .bone-frame::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: rgba(240, 222, 189, 0.8);
+    box-shadow: 0 0 0 4px rgba(240, 222, 189, 0.1);
+  }
+
+  .bone-frame::before {
+    top: 14px;
+    left: 14px;
+  }
+
+  .bone-frame::after {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .sand-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-dune-300/30 bg-gradient-to-br from-dune-300 via-dune-400 to-dune-500 px-5 py-3 font-semibold text-night shadow-sand transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(223,185,112,0.35)];
+  }
+
+  .ghost-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-dune-300/25 bg-white/5 px-5 py-3 font-semibold text-dune-50 transition duration-300 hover:border-dune-200/40 hover:bg-white/10;
+  }
+
+  .section-title {
+    @apply font-display text-3xl uppercase tracking-[0.18em] text-bone md:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply max-w-2xl text-sm leading-7 text-dune-100/70 md:text-base;
+  }
+
+  .sand-haze {
+    position: absolute;
+    inset: auto -10% -30% auto;
+    width: 40%;
+    height: 50%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(253, 186, 116, 0.24), transparent 70%);
+    filter: blur(40px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
